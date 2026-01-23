@@ -100,42 +100,63 @@ class Controller extends BaseController
     {
         $menu = [
             [
-                "icon"=>"fas fa-user",
-                "name"=>"Peserta",
-                "src"=>"peserta.index",
-                "permision"=>["peserta_list"],
+                "icon"=>"fas fa-home",
+                "name"=>"Kandang",
+                "src"=>"kandang.index",
+                "permision"=>["kandang_list"],
                 "children"=>[],
             ],
             [
-                "icon"=>"fas fa-building",
-                "name"=>"Kontingen",
-                "src"=>"kontingen.index",
-                "permision"=>["kontingen_list"],
+                "icon"=>"fas fa-users",
+                "name"=>"Pelanggan",
+                "src"=>"pelanggan.index",
+                "permision"=>["pelanggan_list"],
                 "children"=>[],
             ],
             [
-                "icon"=>"fas fa-database",
-                "name"=>"Master Data",
+                "icon"=>"fas fa-shopping-cart",
+                "name"=>"Penjualan",
+                "src"=>"penjualan.index",
+                "permision"=>["penjualan_list"],
+                "children"=>[],
+            ],
+            [
+                "icon"=>"fas fa-money-bill-wave",
+                "name"=>"Pembayaran",
+                "src"=>"pembayaran.index",
+                "permision"=>["pembayaran_list"],
+                "children"=>[],
+            ],
+            [
+                "icon"=>"fas fa-home",
+                "name"=>"Sapi",
+                "src"=>"sapi.index",
+                "permision"=>["sapi_list"],
+                "children"=>[],
+            ],
+            [
+                "icon"=>"fas fa-file-alt",
+                "name"=>"Laporan",
                 "src"=>"#",
-                "permision"=>["kategori_usia_list","kategori_tanding_list","kategori_berat_badan_list"],
+                "permision"=>["laporan_penjualan_list","laporan_pembayaran_list","laporan_belum_lunas_list"],
                 "children"=>[
                     [
-                        "icon"=>"fas fa-bars",
-                        "name"=>"Kategori Usia",
-                        "permision"=>["kategori_usia_list"],
-                        "src"=>"kategori_usia.index"
+                        "icon"=>"fas fa-chart-line",
+                        "name"=>"Laporan Penjualan",
+                        "permision"=>["laporan_penjualan_list"],
+                        "src"=>"laporan.penjualan"
                     ],
                     [
-                        "icon"=>"fas fa-bars",
-                        "name"=>"Kategori Tanding",
-                        "permision"=>["kategori_tanding_list"],
-                        "src"=>"kategori_tanding.index"
+                        "icon"=>"fas fa-credit-card",
+                        "name"=>"Laporan Pembayaran",
+                        "permision"=>["laporan_pembayaran_list"],
+                        "src"=>"laporan.pembayaran"
                     ],
                     [
-                        "icon"=>"fas fa-bars",
-                        "name"=>"Kategori Berat Badan",
-                        "permision"=>["kategori_berat_badan_list"],
-                        "src"=>"kategori_berat_badan.index"
+                        "icon"=>"fas fa-exclamation-circle",
+                        "name"=>"Laporan Belum Lunas",
+                        "permision"=>["laporan_belum_lunas_list"],
+                        "src"=>"laporan.belum-lunas"
                     ],
                 ],
             ],

@@ -8,6 +8,12 @@ use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\PermisionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PesilatController;
+use App\Http\Controllers\KandangController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\PenjualanController;
+use App\Http\Controllers\SapiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,6 +62,27 @@ Route::group(['middleware' => ['auth']], function () {
     Route::resource('users', UserManagementController::class);
     Route::resource('permissions', PermisionController::class);
     Route::get('/register/resend/link/{token}', [UserManagementController::class, 'resendActivationLink'])->name('users.resend.activation.link');
+    
+    // Kandang Management
+    Route::resource('kandang', KandangController::class);
+    
+    // Pelanggan Management
+    Route::resource('pelanggan', PelangganController::class);
+    
+    // Pembayaran Management
+    Route::resource('pembayaran', PembayaranController::class);
+    
+    // Penjualan Management
+    Route::resource('penjualan', PenjualanController::class);
+    
+    // Sapi Management
+    Route::resource('sapi', SapiController::class);
+    
+    // Laporan
+    Route::get('/laporan/penjualan', [LaporanController::class, 'penjualan'])->name('laporan.penjualan');
+    Route::get('/laporan/pembayaran', [LaporanController::class, 'pembayaran'])->name('laporan.pembayaran');
+    Route::get('/laporan/belum-lunas', [LaporanController::class, 'belumLunas'])->name('laporan.belum-lunas');
+    
     /*
         GET           /users                      index   users.index
         GET           /users/create               create  users.create
